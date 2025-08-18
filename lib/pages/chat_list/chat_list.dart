@@ -10,7 +10,7 @@ import 'package:flutter_shortcuts_new/flutter_shortcuts_new.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart' as sdk;
 import 'package:matrix/matrix.dart';
-import 'package:receive_sharing_intent/receive_sharing_intent.dart';
+// import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -336,31 +336,31 @@ class ChatListController extends State<ChatList>
 
   String? get activeChat => widget.activeChat;
 
-  void _processIncomingSharedMedia(List<SharedMediaFile> files) {
-    if (files.isEmpty) return;
+  // void _processIncomingSharedMedia(List<SharedMediaFile> files) {
+  //   if (files.isEmpty) return;
 
-    showScaffoldDialog(
-      context: context,
-      builder: (context) => ShareScaffoldDialog(
-        items: files.map(
-          (file) {
-            if ({
-              SharedMediaType.text,
-              SharedMediaType.url,
-            }.contains(file.type)) {
-              return TextShareItem(file.path);
-            }
-            return FileShareItem(
-              XFile(
-                file.path.replaceFirst('file://', ''),
-                mimeType: file.mimeType,
-              ),
-            );
-          },
-        ).toList(),
-      ),
-    );
-  }
+  //   showScaffoldDialog(
+  //     context: context,
+  //     builder: (context) => ShareScaffoldDialog(
+  //       items: files.map(
+  //         (file) {
+  //           if ({
+  //             SharedMediaType.text,
+  //             SharedMediaType.url,
+  //           }.contains(file.type)) {
+  //             return TextShareItem(file.path);
+  //           }
+  //           return FileShareItem(
+  //             XFile(
+  //               file.path.replaceFirst('file://', ''),
+  //               mimeType: file.mimeType,
+  //             ),
+  //           );
+  //         },
+  //       ).toList(),
+  //     ),
+  //   );
+  // }
 
   void _processIncomingUris(Uri? uri) async {
     if (uri == null) return;
@@ -374,14 +374,14 @@ class ChatListController extends State<ChatList>
     if (!PlatformInfos.isMobile) return;
 
     // For sharing images coming from outside the app while the app is in the memory
-    _intentFileStreamSubscription = ReceiveSharingIntent.instance
-        .getMediaStream()
-        .listen(_processIncomingSharedMedia, onError: print);
+    // _intentFileStreamSubscription = ReceiveSharingIntent.instance
+    //     .getMediaStream()
+    //     .listen(_processIncomingSharedMedia, onError: print);
 
-    // For sharing images coming from outside the app while the app is closed
-    ReceiveSharingIntent.instance
-        .getInitialMedia()
-        .then(_processIncomingSharedMedia);
+    // // For sharing images coming from outside the app while the app is closed
+    // ReceiveSharingIntent.instance
+    //     .getInitialMedia()
+    //     .then(_processIncomingSharedMedia);
 
     // For receiving shared Uris
     _intentUriStreamSubscription =

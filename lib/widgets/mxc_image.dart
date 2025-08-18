@@ -140,9 +140,12 @@ class _MxcImageState extends State<MxcImage> {
     final data = _imageData;
     final hasData = data != null && data.isNotEmpty;
 
-    return AnimatedSwitcher(
+    return AnimatedCrossFade(
+      crossFadeState:
+          hasData ? CrossFadeState.showSecond : CrossFadeState.showFirst,
       duration: const Duration(milliseconds: 128),
-      child: hasData
+      firstChild: placeholder(context),
+      secondChild: hasData
           ? Image.memory(
               data,
               width: widget.width,
@@ -166,7 +169,10 @@ class _MxcImageState extends State<MxcImage> {
                 );
               },
             )
-          : placeholder(context),
+          : SizedBox(
+              width: widget.width,
+              height: widget.height,
+            ),
     );
   }
 }
